@@ -1,0 +1,142 @@
+{
+  "language": "Kannada",
+  "code": "kn",
+  "dialects": [
+    "Bengaluru Urban (Kanglish)",
+    "North Karnataka (Hubballi / Dharwad / Gulbarga)",
+    "Mysuru Standard",
+    "Mangaluru / Coastal"
+  ],
+  "slangs": [
+    {
+      "slang": "ಮಚಾ",
+      "romanized": "Macha",
+      "region": "Bengaluru Urban",
+      "meaning": "Friend / Bro / Dude (informal address between close friends)",
+      "example_native": "ಏನ್ ಮಚಾ, ಇವತ್ತು ಈವ್ನಿಂಗ್ ಪ್ಲಾನ್ ಏನು?",
+      "example_romanized": "En macha, ivattu evening plan enu?",
+      "example_meaning": "What bro, what's the plan this evening?",
+      "synonyms": ["Guru", "Magane", "Dosth", "Bava"]
+    },
+    {
+      "slang": "ಗುರು",
+      "romanized": "Guru",
+      "region": "Bengaluru / Mysuru",
+      "meaning": "Buddy / Master / Bro (used universally in casual conversation)",
+      "example_native": "ಗುರು, ಆ ವಿಷಯ ಬಿಟ್ಬಿಡು, ಸೀನ್ ಇಲ್ಲ.",
+      "example_romanized": "Guru, aa vishaya bitbidu, scene illa.",
+      "example_meaning": "Bro, leave that topic, no issue / no big deal.",
+      "synonyms": ["Macha", "Boss"]
+    },
+    {
+      "slang": "ಮಗನೇ",
+      "romanized": "Magane",
+      "region": "Bengaluru",
+      "meaning": "Son / Bro / Dude (colloquial affection between peers)",
+      "example_native": "ಮಗನೇ ನೀನು ಸೂಪರ್ ಕೆಲಸ ಮಾಡ್ದೆ!",
+      "example_romanized": "Magane neenu super kelasa madde!",
+      "example_meaning": "Bro, you did an amazing job!",
+      "synonyms": ["Macha"]
+    },
+    {
+      "slang": "ಸೀನ್ ಇಲ್ಲ",
+      "romanized": "Scene illa",
+      "region": "Bengaluru Urban",
+      "meaning": "No problem / No tension / Nothing to worry about",
+      "example_native": "ಟೆನ್ಷನ್ ತಗೋಬೇಡ, ಸೀನ್ ಇಲ್ಲ!",
+      "example_romanized": "Tension togobeda, scene illa!",
+      "example_meaning": "Don't take tension, no problem at all!",
+      "synonyms": ["Beda bidi", "Enu aagalla"]
+    },
+    {
+      "slang": "ಬೊಂಬಾಟ್",
+      "romanized": "Bombat",
+      "region": "All Karnataka",
+      "meaning": "Fantastic / Superb / Delicious",
+      "example_native": "ಊಟ ಬೊಂಬಾಟ್ ಆಗಿತ್ತು ಗುರು!",
+      "example_romanized": "Oota bombat aagittu guru!",
+      "example_meaning": "The food was fantastic bro!",
+      "synonyms": ["Sakkath", "Chindi", "Kharakh"]
+    },
+    {
+      "slang": "ಸಖತ್",
+      "romanized": "Sakkath",
+      "region": "Bengaluru / Mysuru",
+      "meaning": "Extremely good / Awesome / Intense",
+      "example_native": "ಸಖತ್ ಮೂವಿ ಮಚಾ, ಮಿಸ್ ಮಾಡ್ಕೋಬೇಡ.",
+      "example_romanized": "Sakkath movie macha, miss maadkobeda.",
+      "example_meaning": "Awesome movie bro, don't miss it.",
+      "synonyms": ["Bombat", "Top"]
+    },
+    {
+      "slang": "ಚಿಂಧಿ",
+      "romanized": "Chindi",
+      "region": "Bengaluru Urban",
+      "meaning": "Mind-blowing / Smashed it / Next level",
+      "example_native": "ಚಿಂಧಿ ಪರ್ಫಾರ್ಮೆನ್ಸ್ ಕೊಟ್ಟಿದೀಯಾ!",
+      "example_romanized": "Chindi performance kottidiya!",
+      "example_meaning": "You gave a mind-blowing performance!",
+      "synonyms": ["Kharakh", "Vera level"]
+    },
+    {
+      "slang": "ಖರಾಕ್",
+      "romanized": "Kharakh",
+      "region": "North Karnataka (Hubballi / Belagavi)",
+      "meaning": "Crisp / Solid / Badass / Top quality",
+      "example_native": "ಖರಾಕ್ ಚಹಾ ಐತ್ರಿ ಇಲ್ಲಿ!",
+      "example_romanized": "Kharakh chaha aithri illi!",
+      "example_meaning": "The tea is solid and strong here!",
+      "synonyms": ["Khadap", "Mast"]
+    },
+    {
+      "slang": "ಹೌದ್ರೀ / ಹೌದಾಪಾ",
+      "romanized": "Houdhree / Houdapa",
+      "region": "North Karnataka",
+      "meaning": "Is that so? / Yes, definitely (North Karnataka affirmative marker)",
+      "example_native": "ಹೌದ್ರೀ, ನೀವು ಹೇಳಿದ್ದು ಕರೆಕ್ಟ್ ಐತಿ.",
+      "example_romanized": "Houdhree, neevu heliddu correct aithi.",
+      "example_meaning": "Is that so? What you said is totally correct.",
+      "synonyms": ["Houdu", "Appidiya"]
+    },
+    {
+      "slang": "ಸುಮ್ನೆ ಇರು",
+      "romanized": "Sumne iru",
+      "region": "All Karnataka",
+      "meaning": "Just chill / Keep quiet / Don't worry unnecessarily",
+      "example_native": "ಸುಮ್ನೆ ಇರು ಮಾರಾಯ, ಎಲ್ಲ ಸರಿ ಹೋಗುತ್ತೆ.",
+      "example_romanized": "Sumne iru maaraya, ella sari hogutte.",
+      "example_meaning": "Just chill man, everything will be alright.",
+      "synonyms": ["Aaraam aagiru"]
+    },
+    {
+      "slang": "ಬೇಜಾನ್",
+      "romanized": "Bejaan",
+      "region": "Bengaluru Urban",
+      "meaning": "Plenty / Too much / Lots of",
+      "example_native": "ರೋಡ್ ಅಲ್ಲಿ ಬೇಜಾನ್ ಟ್ರಾಫಿಕ್ ಇದೆ.",
+      "example_romanized": "Road alli bejaan traffic ide.",
+      "example_meaning": "There is way too much traffic on the road.",
+      "synonyms": ["Thumbaa", "Tumba"]
+    },
+    {
+      "slang": "ಮಾರಾಯ",
+      "romanized": "Maaraya",
+      "region": "Mangaluru / Coastal Karnataka",
+      "meaning": "Man / Buddy / Dear fellow (affectionate coastal tag)",
+      "example_native": "ಎಲ್ಲಿ ಹೋಗಿದ್ದೆ ಮಾರಾಯ ಇಷ್ಟೊತ್ತು?",
+      "example_romanized": "Elli hoggidde maaraya ishtottu?",
+      "example_meaning": "Where had you gone man for so long?",
+      "synonyms": ["Macha", "Guru"]
+    },
+    {
+      "slang": "ಎನ್ ಸಮಾಚಾರ?",
+      "romanized": "En samachara?",
+      "region": "All Karnataka",
+      "meaning": "What's up? / What's the news?",
+      "example_native": "ಹಲೋ ಮಚಾ, ಎನ್ ಸಮಾಚಾರ ಇವತ್ತು?",
+      "example_romanized": "Hello macha, en samachara ivattu?",
+      "example_meaning": "Hello bro, what's up today?",
+      "synonyms": ["En katha?"]
+    }
+  ]
+}

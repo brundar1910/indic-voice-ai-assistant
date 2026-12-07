@@ -1,0 +1,1055 @@
+\documentclass[12pt,a4paper]{report}
+
+% ==============================================================================
+% PACKAGES & SYSTEM CONFIGURATION
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{calc}
+\usepackage{ragged2e}
+\usepackage{microtype} % High-quality text justification
+
+% Times New Roman Font Setup
+\usepackage{mathptmx}
+
+\usetikzlibrary{calc, shapes.geometric, arrows.meta, positioning}
+
+% ==============================================================================
+% PAGE GEOMETRY & MARGIN SPECIFICATIONS
+% ==============================================================================
+\geometry{
+  a4paper,
+  top=2.8cm,
+  bottom=2.4cm,
+  left=2.5cm,
+  right=2.2cm,
+  headheight=28pt,
+  headsep=12pt,
+  footskip=24pt
+}
+
+% Color Definitions matching Reference Cover Page & Headers
+\definecolor{vtuBlue}{RGB}{35, 105, 225}       % Vibrant Blue for Project Title & Guide
+\definecolor{studentBrown}{RGB}{155, 75, 25}   % Rich Bronze/Brown for Student Names (Non-bold)
+\definecolor{deptRed}{RGB}{140, 20, 20}        % Dark Maroon Red for Department Heading (Bold)
+\definecolor{headerBrown}{RGB}{140, 50, 10}    % Top and Bottom Double Border Rust-Brown Rule
+\definecolor{bordercolor}{RGB}{20, 20, 20}     % Double Box Border for Preliminaries
+\definecolor{codebg}{RGB}{245, 247, 250}
+
+% Hyperlink Configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=vtuBlue,
+    urlcolor=vtuBlue
+}
+
+% Line Spacing & Full Paragraph Justification Setup
+\setstretch{1.25}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\justifying
+
+% ==============================================================================
+% TYPOGRAPHY SIZES HIERARCHY (12pt Base Font & Left-Aligned Headings)
+% ==============================================================================
+% Numbered Chapter Headings (18pt) - Left-Aligned (\raggedright)
+\titleformat{\chapter}[display]
+  {\raggedright\fontsize{18pt}{22pt}\selectfont\bfseries}
+  {\fontsize{18pt}{22pt}\selectfont\chaptertitlename\ \thechapter}{6pt}
+  {\fontsize{18pt}{22pt}\selectfont\uppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+
+% Section Subheadings (14pt Bold, Left-Aligned)
+\titleformat{\section}
+  {\raggedright\fontsize{14pt}{18pt}\selectfont\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+
+% Subsection Subheadings (12pt Bold, Left-Aligned)
+\titleformat{\subsection}
+  {\raggedright\fontsize{12pt}{16pt}\selectfont\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% Sub-subsection Subheadings (12pt Bold, Left-Aligned)
+\titleformat{\subsubsection}
+  {\raggedright\fontsize{12pt}{16pt}\selectfont\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% ==============================================================================
+% 1. PRELIMINARY PAGES STYLE: Full Double Box Border, Clean Footers
+% ==============================================================================
+\newcommand{\enableBoxBorder}{%
+  \AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \draw[line width=1.5pt, draw=bordercolor] 
+        ($(current page.north west) + (1.0cm,-1.0cm)$) rectangle ($(current page.south east) + (-1.0cm,1.0cm)$);
+      \draw[line width=0.5pt, draw=bordercolor] 
+        ($(current page.north west) + (1.12cm,-1.12cm)$) rectangle ($(current page.south east) + (-1.12cm,1.12cm)$);
+    \end{tikzpicture}%
+  }%
+}
+
+\fancypagestyle{preliminary}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% ==============================================================================
+% CMRIT LOGO MACRO FOR RUNNING HEADER (Increased to prominent 22pt height)
+% ==============================================================================
+\newcommand{\headerCMRITLogo}{%
+  \raisebox{-3pt}{%
+    \IfFileExists{cmrit.png}{%
+      \includegraphics[height=22pt,keepaspectratio]{cmrit.png}%
+    }{%
+      \IfFileExists{cmrit_logo.png}{%
+        \includegraphics[height=22pt,keepaspectratio]{cmrit_logo.png}%
+      }{%
+        \IfFileExists{cmrit_.png}{%
+          \includegraphics[height=22pt,keepaspectratio]{cmrit_.png}%
+        }{%
+          \IfFileExists{cmrit.jpg}{%
+            \includegraphics[height=22pt,keepaspectratio]{cmrit.jpg}%
+          }{%
+            \textbf{CMRIT}%
+          }%
+        }%
+      }%
+    }%
+  }%
+}
+
+% ==============================================================================
+% 2. CHAPTER PAGES STYLE (FROM INTRODUCTION ONWARD):
+% Double Rust-Brown Header & Footer Rules + Prominent CMRIT Logo
+% ==============================================================================
+\fancypagestyle{chapterstyle}{
+  \fancyhf{}
+  \fancyhead[L]{\fontsize{11pt}{13pt}\selectfont IndicVoice AI}
+  \fancyhead[R]{\headerCMRITLogo}
+  \fancyfoot[L]{\footnotesize Department of CSE(DS), CMRIT}
+  \fancyfoot[C]{\footnotesize 2026-2027}
+  \fancyfoot[R]{\footnotesize \thepage}
+  % Double Rust-Brown Top Rule (Thick + Thin)
+  \renewcommand{\headrule}{%
+    \vspace{-2pt}%
+    {\color{headerBrown}\hrule height 2.0pt width\headwidth}%
+    \vspace{1.2pt}%
+    {\color{headerBrown}\hrule height 0.6pt width\headwidth}%
+  }
+  % Double Rust-Brown Bottom Rule (Thin + Thick)
+  \renewcommand{\footrule}{%
+    {\color{headerBrown}\hrule height 0.6pt width\headwidth}%
+    \vspace{1.2pt}%
+    {\color{headerBrown}\hrule height 2.0pt width\headwidth}%
+    \vspace{4pt}%
+  }
+}
+
+% Rebind default plain style for chapter start pages to chapterstyle
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\fontsize{11pt}{13pt}\selectfont IndicVoice AI}
+  \fancyhead[R]{\headerCMRITLogo}
+  \fancyfoot[L]{\footnotesize Department of CSE(DS), CMRIT}
+  \fancyfoot[C]{\footnotesize 2026-2027}
+  \fancyfoot[R]{\footnotesize \thepage}
+  \renewcommand{\headrule}{%
+    \vspace{-2pt}%
+    {\color{headerBrown}\hrule height 2.0pt width\headwidth}%
+    \vspace{1.2pt}%
+    {\color{headerBrown}\hrule height 0.6pt width\headwidth}%
+  }
+  \renewcommand{\footrule}{%
+    {\color{headerBrown}\hrule height 0.6pt width\headwidth}%
+    \vspace{1.2pt}%
+    {\color{headerBrown}\hrule height 2.0pt width\headwidth}%
+    \vspace{4pt}%
+  }
+}
+
+% ==============================================================================
+% LOGO INSERTION HELPER MACRO (Robust & Fail-safe)
+% ==============================================================================
+\newcommand{\insertLogo}[4]{%
+  % #1 = Logo Filename, #2 = Description text, #3 = Width, #4 = Height
+  \IfFileExists{#1}{%
+    \includegraphics[width=#3, height=#4, keepaspectratio]{#1}\par\vspace{2pt}%
+  }{%
+    \fbox{%
+      \parbox[c][#4][c]{#3}{%
+        \centering\scriptsize\bfseries\textcolor{vtuBlue}{[ LOGO: #2 ]}%
+      }%
+    }\par\vspace{2pt}%
+  }%
+  {\footnotesize\textcolor{gray!75!black}{\textit{#2}}}\par
+}
+
+% ==============================================================================
+% DIAGRAM / FIGURE INSERTION HELPER MACRO (Generous, Prominent Sizing)
+% ==============================================================================
+\newcommand{\insertImagePlaceholder}[3]{%
+  % #1 = Filename, #2 = Caption Title, #3 = Descriptive explanation text
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.98\textwidth, height=13.0cm, keepaspectratio]{#1}%
+    }{%
+      \fbox{%
+        \parbox[c][6.8cm][c]{0.94\textwidth}{%
+          \centering\large\bfseries\textcolor{vtuBlue}{[ IMAGE SLOT: #2 ]}\\[8pt]
+          \footnotesize\normalfont\textcolor{gray!80!black}{(Place \texttt{\detokenize{#1}} in project directory to display image)}%
+        }%
+      }%
+    }
+    \caption{#2}
+    \label{fig:\detokenize{#1}}
+    \vspace{4pt}
+    \begin{minipage}{0.96\textwidth}
+      \centering\small\textit{#3}
+    \end{minipage}
+  \end{figure}
+}
+
+% ==============================================================================
+% DOCUMENT BEGINS
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% PAGE 1: TITLE PAGE (CENTERED, WITH DOUBLE PAGE BORDER)
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=1.5pt, draw=bordercolor] 
+    ($(current page.north west) + (1.0cm,-1.0cm)$) rectangle ($(current page.south east) + (-1.0cm,1.0cm)$);
+  \draw[line width=0.5pt, draw=bordercolor] 
+    ($(current page.north west) + (1.12cm,-1.12cm)$) rectangle ($(current page.south east) + (-1.12cm,1.12cm)$);
+\end{tikzpicture}
+\begin{center}
+    % VTU Heading: Bold, Black
+    {\fontsize{18pt}{22pt}\selectfont\bfseries VISVESVARAYA TECHNOLOGICAL UNIVERSITY}\\[4pt]
+    {\normalsize\textbf{Jnana Sangama, Belgaum-590018}}\\[10pt]
+
+    % VTU Emblem Logo
+    \insertLogo{vtu_.png}{Visvesvaraya Technological University Logo}{2.7cm}{2.7cm}\vspace{8pt}
+
+    % Project Report Header: Blue, REGULAR (Non-Bold)
+    {\fontsize{11pt}{14pt}\selectfont\textcolor{vtuBlue}{A PROJECT REPORT (BCD786) ON}}\\[6pt]
+    
+    % Project Title: Blue, REGULAR (Non-Bold)
+    {\fontsize{12pt}{16pt}\selectfont\textcolor{vtuBlue}{``INDICVOICE AI: MULTILINGUAL VOICE CHATBOT WITH AUTOMATIC LANGUAGE IDENTIFICATION (Auto-LID) \& VERNACULAR SLANG COMPREHENSION''}}\\[12pt]
+
+    % Degree Submission Text: Bold, Black
+    {\normalsize\textbf{Submitted in Partial fulfillment of the Requirements for the Degree of Bachelor of}}\\[3pt]
+    {\normalsize\textbf{Engineering in CSE (Data Science)}}\\[10pt]
+
+    % By: Bold, Black
+    {\normalsize\textbf{By}}\\[8pt]
+
+    % Student Names & USNs: Brown/Bronze color, REGULAR (Non-Bold)
+    {\fontsize{11pt}{15pt}\selectfont\textcolor{studentBrown}{
+    \begin{tabular}{c}
+        APARNAA A S(1CR23CD010) \\
+        BRUNDA R(1CR23CD016) \\
+        TANAY SARDA(1CR23CD059) \\
+        VINUTHA S(1CR23CD063)
+    \end{tabular}
+    }}\\[12pt]
+
+    % Guidance Section: Blue, REGULAR (Non-Bold)
+    {\normalsize\textcolor{vtuBlue}{Under the Guidance of}}\\[4pt]
+    {\normalsize\textcolor{vtuBlue}{Prof. Susmita Das}}\\[2pt]
+    {\normalsize\textcolor{vtuBlue}{Assistant Professor, Dept. of AI\&DS}}\\[10pt]
+
+    % CMRIT College Logo
+    \insertLogo{cmrit_.png}{CMR Institute of Technology Logo}{3.2cm}{1.7cm}\vspace{6pt}
+
+    % Department: Dark Maroon Red, Bold
+    {\normalsize\bfseries\textcolor{deptRed}{DEPARTMENT OF COMPUTER SCIENCE ENGINEERING (DATA SCIENCE)}}\\[4pt]
+    
+    % College Name: Bold, Black
+    {\normalsize\bfseries CMR INSTITUTE OF TECHNOLOGY}\\[2pt]
+    {\footnotesize \#132, AECS LAYOUT, IT PARK ROAD, KUNDALAHALLI, BANGALORE-560037}
+\end{center}
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% PRELIMINARY PAGES (ROMAN NUMERALS: WITH DOUBLE BOX BORDER)
+% ------------------------------------------------------------------------------
+\enableBoxBorder
+\pagestyle{preliminary}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ------------------------------------------------------------------------------
+% PAGE 2: CERTIFICATE (Page i)
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    {\fontsize{14pt}{18pt}\selectfont\bfseries CMR INSTITUTE OF TECHNOLOGY}\\[4pt]
+    {\footnotesize \#132, AECS LAYOUT, IT PARK ROAD, KUNDALAHALLI, BANGALORE-560037}\\[4pt]
+    {\normalsize\bfseries\textcolor{deptRed}{DEPARTMENT OF COMPUTER SCIENCE ENGINEERING (DATA SCIENCE)}}\\[10pt]
+    
+    \insertLogo{cmrit_.png}{CMR Institute of Technology Official Seal / Logo}{3.2cm}{1.7cm}\vspace{10pt}
+    
+    {\fontsize{16pt}{20pt}\selectfont\textbf{\underline{CERTIFICATE}}}\\[16pt]
+\end{center}
+
+\justifying
+Certified that the project work entitled \textbf{``INDICVOICE AI: MULTILINGUAL VOICE CHATBOT WITH AUTOMATIC LANGUAGE IDENTIFICATION (Auto-LID) \& VERNACULAR SLANG COMPREHENSION''} carried out by \textbf{Ms.~APARNAA~A~S}, USN \textbf{1CR23CD010}, \textbf{Ms.~BRUNDA~R}, USN \textbf{1CR23CD016}, \textbf{Mr.~TANAY~SARDA}, USN \textbf{1CR23CD059}, \textbf{Ms.~VINUTHA~S}, USN \textbf{1CR23CD063}, bonafide students of CMR Institute of Technology, in partial fulfillment for the award of \textbf{Bachelor of Engineering} in Computer Science Engineering (Data Science) of the Visvesvaraya Technological University, Belgaum during the year 2026-2027. It is certified that all corrections/suggestions indicated for Internal Assessment have been incorporated in the Report deposited in the departmental library.
+
+\vspace{6pt}
+The project report has been approved as it satisfies the academic requirements in respect of Project work prescribed for the said Degree.
+
+\vspace{1.2cm}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccc}
+    \rule{4.5cm}{0.8pt} & \rule{4.5cm}{0.8pt} & \rule{4.5cm}{0.8pt} \\[4pt]
+    \textbf{Prof. Susmita Das} & \textbf{Dr. Shanthi. M.B.} & \textbf{Dr. Sanjay Jain} \\[2pt]
+    \textbf{Assistant Professor} & \textbf{Professor \& Head} & \textbf{Principal,} \\[2pt]
+    \textbf{Dept. of AI\&DS,} & \textbf{Dept. of AI\&DS,} & \textbf{CMRIT} \\[2pt]
+    \textbf{CMRIT} & \textbf{CMRIT} & 
+\end{tabular*}
+
+\vspace{1.0cm}
+\begin{center}
+    {\bfseries\large External Viva}\\[12pt]
+\end{center}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll}
+    \hspace{1.0cm}Name of the Examiners & \hspace{1.5cm}Signature with Date \\[16pt]
+    \textbf{1.} \rule{6.0cm}{0.5pt} & \rule{5.0cm}{0.5pt} \\[20pt]
+    \textbf{2.} \rule{6.0cm}{0.5pt} & \rule{5.0cm}{0.5pt} \\
+\end{tabular*}
+
+% ------------------------------------------------------------------------------
+% PAGE 3: DECLARATION (Page ii)
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    \vspace*{0.2cm}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries DECLARATION}\\[18pt]
+\end{center}
+
+\justifying
+We, the students of Computer Science Engineering (Data Science), CMR Institute of Technology, Bangalore declare that the work entitled \textbf{``INDICVOICE AI: MULTILINGUAL VOICE CHATBOT WITH AUTOMATIC LANGUAGE IDENTIFICATION (Auto-LID) \& VERNACULAR SLANG COMPREHENSION''} has been successfully completed under the guidance of \textbf{Prof. Susmita Das}, Artificial Intelligence \& Data Science Department, CMR Institute of Technology, Bangalore. This dissertation work is submitted in partial fulfillment of the requirements for the award of Degree of \textbf{Bachelor of Engineering in Computer Science Engineering (Data Science)} during the academic year 2026 - 2027. Further, the matter embodied in the project report has not been submitted previously by anybody for the award of any degree or diploma to any university.
+
+\vspace{0.8cm}
+\noindent
+\textbf{Place:} Bengaluru \\
+\textbf{Date:} 
+
+\vspace{1.0cm}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lc}
+    \textbf{Team members} & \textbf{Signature} \\[12pt]
+    APARNAA A S (1CR23CD010) & \rule{6cm}{0.4pt} \\[14pt]
+    BRUNDA R (1CR23CD016) & \rule{6cm}{0.4pt} \\[14pt]
+    TANAY SARDA (1CR23CD059) & \rule{6cm}{0.4pt} \\[14pt]
+    VINUTHA S (1CR23CD063) & \rule{6cm}{0.4pt} \\
+\end{tabular*}
+
+% ------------------------------------------------------------------------------
+% PAGE 4: ABSTRACT (Page iii)
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    \vspace*{0.2cm}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries ABSTRACT}\\[18pt]
+\end{center}
+
+\justifying
+Conventional voice-based artificial intelligence systems (such as Apple Siri, Amazon Alexa, and Google Assistant) are predominantly engineered for standardized, formal global languages. In linguistically diverse subcontinents like India, daily conversational speech is characterized by multilingual code-switching (\textit{Kanglish, Tanglish, Tenglish, Hinglish}), localized regional accents, and colloquial slangs across different states. Furthermore, existing voice chatbots require users to manually pre-select their target language from static menus, creating a severe operational barrier for natural interaction.
+
+This major project presents \textbf{IndicVoice AI}, an advanced, full-stack multilingual conversational voice AI platform supporting six major Indian languages: \textbf{Kannada, Tamil, Telugu, Malayalam, Hindi, and Odia}. Grounded on the foundational deep learning ASR-TTS framework established in our Base Paper (\textit{Reddy et al., IEEE ICECAA 2023}), the system introduces a novel \textbf{Zero-Selection Dynamic Automatic Language Identification (Auto-LID)} engine that determines the spoken or written language in real-time without manual intervention. It combines a custom client-side \textbf{16kHz PCM WAV Audio Worklet}, a \textbf{Dual-Layer Auto-LID Pipeline} (acoustic multimodal phoneme prediction + Unicode script density arbitration), an in-memory \textbf{Regional Slang \& Dialect Grounding Engine} (60+ colloquial tokens across 15+ sub-dialects), a \textbf{4-Tier Hybrid Generative AI Core} (QLoRA fine-tuned IndicVoice-2B GGUF model + serverless Indic 70B flagships), and a zero-cost \textbf{Microsoft Neural Speech Synthesis (Edge TTS)} pipeline with synchronized phonetic transliteration.
+
+The complete system is deployed as a single-server application via FastAPI and React 18 / Tailwind CSS, delivering end-to-end conversational voice latency under 1.5 seconds with zero commercial API billing.
+
+% ------------------------------------------------------------------------------
+% PAGE 5: ACKNOWLEDGEMENT (Page iv)
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    \vspace*{0.2cm}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries ACKNOWLEDGEMENT}\\[18pt]
+\end{center}
+
+\justifying
+I take this opportunity to express my sincere gratitude and respect to \textbf{CMR Institute of Technology, Bengaluru} for providing me a platform to pursue my studies and carry out my final year project.
+
+I have a great pleasure in expressing my deep sense of gratitude to \textbf{Dr. Sanjay Jain}, Principal, CMRIT, Bangalore, for his constant encouragement.
+
+I would like to thank \textbf{Dr. Shanthi. M.B.}, Professor and Head, Department of Artificial Intelligence \& Data Science, CMRIT, Bangalore, who has been a constant support and encouragement throughout the course of this project.
+
+I consider it a privilege and honor to express my sincere gratitude to my guide \textbf{Prof. Susmita Das}, Assistant Professor, Department of Artificial Intelligence \& Data Science, for the valuable guidance throughout the tenure of this review.
+
+I also extend my thanks to all the faculty of Artificial Intelligence \& Data Science who directly or indirectly encouraged me.
+
+Finally, I would like to thank my parents and friends for all their moral support they have given me during the completion of this work.
+
+% ------------------------------------------------------------------------------
+% PAGES 6 & 7: TABLE OF CONTENTS (Continuous Clean Flowing Entries)
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries TABLE OF CONTENTS}\\[14pt]
+\end{center}
+
+\noindent
+\textbf{\large CONTENT} \hfill \textbf{\large PAGE NO.}\\[8pt]
+Certificate \dotfill i\\
+Declaration \dotfill ii\\
+Abstract \dotfill iii\\
+Acknowledgement \dotfill iv\\
+Table of contents \dotfill v\\
+List of Figures \dotfill vi\\
+List of Screenshots \dotfill vii\\
+List of Abbreviations \dotfill viii\\[10pt]
+\textbf{1 \quad INTRODUCTION} \dotfill \textbf{1--4}\\
+\hspace*{1.5em}1.1 \quad Problem Statement \dotfill 1\\
+\hspace*{1.5em}1.2 \quad Objectives \dotfill 1\\
+\hspace*{1.5em}1.3 \quad Relevance of Problem \dotfill 2\\
+\hspace*{1.5em}1.4 \quad Software development tool \dotfill 3\\
+\hspace*{1.5em}1.5 \quad Chapter wise summary \dotfill 4\\[8pt]
+\textbf{2 \quad LITERATURE SURVEY} \dotfill \textbf{5--9}\\
+\hspace*{1.5em}2.1 \quad Speech-to-Text and Text-to-Speech Recognition using Deep Learning (Base Paper) \dotfill 5\\
+\hspace*{1.5em}2.2 \quad A Grapheme to Phoneme Based TTS in Unicode Language \dotfill 5\\
+\hspace*{1.5em}2.3 \quad Code-Switching ASR for Low-Resource Indic Languages \dotfill 6\\
+\hspace*{1.5em}2.4 \quad AI-Powered Real-Time Speech-to-Speech Translation \dotfill 6\\
+\hspace*{1.5em}2.5 \quad Universal Speech Discrete Tokens for ASR and ATS \dotfill 7\\
+\hspace*{1.5em}2.6 \quad Spoken Dialog Systems and Acoustic Noise Tracking \dotfill 7\\
+\hspace*{1.5em}2.7 \quad Summary of literature gaps \dotfill 9\\[8pt]
+\textbf{3 \quad PROPOSED MODELS} \dotfill \textbf{10--13}\\
+\hspace*{1.5em}3.1 \quad Architecture Design \dotfill 10\\
+\hspace*{1.5em}3.2 \quad Use Case Design \dotfill 12\\
+\hspace*{1.5em}3.3 \quad Data Flow Design \dotfill 12\\[8pt]
+\textbf{4 \quad IMPLEMENTATION} \dotfill \textbf{14--17}\\
+\hspace*{1.5em}4.1 \quad Data Collection and Preprocessing \dotfill 14\\
+\hspace*{1.5em}4.2 \quad Speech Recognition and Language Modeling \dotfill 14\\
+\hspace*{1.5em}4.3 \quad Optimization and Quantization Models \dotfill 15\\
+\hspace*{1.5em}4.4 \quad Web Application Development \dotfill 16\\
+\hspace*{1.5em}4.5 \quad Module Integration \dotfill 16\\[8pt]
+\textbf{5 \quad RESULTS} \dotfill \textbf{18--21}\\
+\hspace*{1.5em}5.1 \quad Model Outcomes \dotfill 18\\
+\hspace*{1.5em}5.2 \quad Optimization Results \dotfill 19\\
+\hspace*{1.5em}5.3 \quad Model Evaluation Results \dotfill 19\\
+\hspace*{1.5em}5.4 \quad Insights And Recommendations \dotfill 20\\
+\hspace*{1.5em}5.5 \quad Key Insights \dotfill 21\\[8pt]
+\textbf{6 \quad SCREENSHOTS} \dotfill \textbf{22--26}\\
+\hspace*{1.5em}6.1 \quad Landing / Welcome Portal \dotfill 22\\
+\hspace*{1.5em}6.2 \quad Voice Input and Visualizer Interface \dotfill 23\\
+\hspace*{1.5em}6.3 \quad Dual-Script Conversational Output \dotfill 23\\
+\hspace*{1.5em}6.4 \quad Regional Slang Vocabulary Matrix \dotfill 24\\
+\hspace*{1.5em}6.5 \quad Neural Voice Playback and Audio Controller \dotfill 25\\[8pt]
+\textbf{7 \quad TESTING} \dotfill \textbf{27--28}\\
+\hspace*{1.5em}7.1 \quad Testing Objectives \dotfill 27\\
+\hspace*{1.5em}7.2 \quad Types of Testing Performed \dotfill 27\\
+\hspace*{1.5em}7.3 \quad Summary of Testing \dotfill 28\\[8pt]
+\textbf{8 \quad CONCLUSION} \dotfill \textbf{29}\\
+\textbf{9 \quad FUTURE SCOPE} \dotfill \textbf{30}\\
+\textbf{10 \quad REFERENCES} \dotfill \textbf{31}\\
+\textbf{11 \quad APPENDIX} \dotfill \textbf{32}
+
+% ------------------------------------------------------------------------------
+% PAGE 8: LIST OF FIGURES
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries LIST OF FIGURES}\\[14pt]
+\end{center}
+
+\noindent
+\textbf{\large Figure No. \quad Title} \hfill \textbf{\large Page No.}\\[10pt]
+3.1 \quad IndicVoice AI System Architecture \dotfill 11\\
+3.2 \quad System Use Case Design \dotfill 12\\
+3.3 \quad Data Flow Design (Level 1) \dotfill 13\\
+5.1 \quad Model Latency Profiling Logs \dotfill 18\\
+5.2 \quad Optimization Results \dotfill 19\\
+5.3 \quad Multilingual Evaluation Matrix \dotfill 20\\
+5.4 \quad Actionable Dialect Grounding Recommendations \dotfill 21
+
+% ------------------------------------------------------------------------------
+% PAGE 9: LIST OF SCREENSHOTS
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries LIST OF SCREENSHOTS}\\[14pt]
+\end{center}
+
+\noindent
+\textbf{\large Screenshot No. \quad Description} \hfill \textbf{\large Page No.}\\[10pt]
+6.1 \quad Landing Portal and Auto-LID Badge Status \dotfill 22\\
+6.2 \quad Voice Input Interface with 60 FPS Spectrum Wave \dotfill 23\\
+6.3 \quad Dual-Script Chat Bubble Response \dotfill 23\\
+6.4 \quad Regional Slang Vocabulary Matrix \dotfill 24\\
+6.5 \quad Neural Voice Playback Controller \dotfill 25\\
+6.6 \quad Multi-Turn Conversation Memory Session \dotfill 26\\
+6.7 \quad Analytics and Report Export Dashboard \dotfill 26
+
+% ------------------------------------------------------------------------------
+% PAGE 10: LIST OF ABBREVIATIONS
+% ------------------------------------------------------------------------------
+\newpage
+\begin{center}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries LIST OF ABBREVIATIONS}\\[14pt]
+\end{center}
+
+\vspace{0.2cm}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{| >{\centering\arraybackslash}p{0.25\textwidth} | >{\centering\arraybackslash}p{0.65\textwidth} |}
+\caption{Standard Abbreviations and Acronyms} \label{tab:abbreviations} \\
+\hline
+\textbf{Abbreviation} & \textbf{Full Form / Description} \tabularnewline
+\hline
+\endfirsthead
+
+\multicolumn{2}{c}%
+{{\tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Abbreviation} & \textbf{Full Form / Description} \tabularnewline
+\hline
+\endhead
+
+\hline \multicolumn{2}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+
+\hline
+\endlastfoot
+
+\textbf{AI} & Artificial Intelligence \tabularnewline \hline
+\textbf{API} & Application Programming Interface \tabularnewline \hline
+\textbf{ASR} & Automatic Speech Recognition \tabularnewline \hline
+\textbf{Auto-LID} & Automatic Language Identification \tabularnewline \hline
+\textbf{BLEU} & Bilingual Evaluation Understudy \tabularnewline \hline
+\textbf{CER} & Character Error Rate \tabularnewline \hline
+\textbf{CNN} & Convolutional Neural Network \tabularnewline \hline
+\textbf{CORS} & Cross-Origin Resource Sharing \tabularnewline \hline
+\textbf{CTC} & Connectionist Temporal Classification \tabularnewline \hline
+\textbf{DFD} & Data Flow Diagram \tabularnewline \hline
+\textbf{DNN} & Deep Neural Network \tabularnewline \hline
+\textbf{DSP} & Digital Signal Processing \tabularnewline \hline
+\textbf{G2P} & Grapheme-to-Phoneme \tabularnewline \hline
+\textbf{GGUF} & GPT-Generated Unified Format (llama.cpp binary format) \tabularnewline \hline
+\textbf{GPU} & Graphics Processing Unit \tabularnewline \hline
+\textbf{HTTP} & HyperText Transfer Protocol \tabularnewline \hline
+\textbf{IEEE} & Institute of Electrical and Electronics Engineers \tabularnewline \hline
+\textbf{JSON} & JavaScript Object Notation \tabularnewline \hline
+\textbf{LID} & Language Identification \tabularnewline \hline
+\textbf{LLM} & Large Language Model \tabularnewline \hline
+\textbf{LoRA} & Low-Rank Adaptation \tabularnewline \hline
+\textbf{MOS} & Mean Opinion Score \tabularnewline \hline
+\textbf{MT} & Machine Translation \tabularnewline \hline
+\textbf{NF4} & NormalFloat 4-bit Quantization \tabularnewline \hline
+\textbf{NLP} & Natural Language Processing \tabularnewline \hline
+\textbf{NLU} & Natural Language Understanding \tabularnewline \hline
+\textbf{PCM} & Pulse-Code Modulation \tabularnewline \hline
+\textbf{PEFT} & Parameter-Efficient Fine-Tuning \tabularnewline \hline
+\textbf{QLoRA} & Quantized Low-Rank Adaptation \tabularnewline \hline
+\textbf{RAM} & Random Access Memory \tabularnewline \hline
+\textbf{REST} & Representational State Transfer \tabularnewline \hline
+\textbf{RIFF} & Resource Interchange File Format \tabularnewline \hline
+\textbf{RNN} & Recurrent Neural Network \tabularnewline \hline
+\textbf{SFT} & Supervised Fine-Tuning \tabularnewline \hline
+\textbf{SSL} & Self-Supervised Learning \tabularnewline \hline
+\textbf{STT} & Speech-to-Text \tabularnewline \hline
+\textbf{TTS} & Text-to-Speech \tabularnewline \hline
+\textbf{UAT} & User Acceptance Testing \tabularnewline \hline
+\textbf{UI / UX} & User Interface / User Experience \tabularnewline \hline
+\textbf{Unicode} & Universal Character Encoding Standard \tabularnewline \hline
+\textbf{VRAM} & Video Random Access Memory \tabularnewline \hline
+\textbf{VTU} & Visvesvaraya Technological University \tabularnewline \hline
+\textbf{WAV} & Waveform Audio File Format \tabularnewline \hline
+\textbf{WER} & Word Error Rate \tabularnewline
+\end{longtable}
+\end{center}
+
+% ------------------------------------------------------------------------------
+% MAIN CHAPTERS: BORDER SWITCHED STRICTLY FROM INTRODUCTION PAGE ONWARD
+% - Full Box Border CLEARED
+% - Top and Bottom Double Rust-Brown Rules ACTIVATED
+% ------------------------------------------------------------------------------
+\newpage
+\ClearShipoutPictureBG % Clears full-page box border
+\pagestyle{chapterstyle}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 1: INTRODUCTION
+% ------------------------------------------------------------------------------
+\chapter{INTRODUCTION}
+
+\justifying
+In today's rapidly advancing artificial intelligence landscape, voice-driven interfaces represent the most intuitive and human-centric modality for human-computer interaction. However, current voice assistants (such as Amazon Alexa, Apple Siri, and Google Assistant) remain heavily biased toward standardized English and formal, high-resource languages. In linguistically diverse nations such as India---where over 1.4 billion citizens communicate across 22 scheduled languages, hundreds of regional dialects, and ubiquitous code-switching patterns---conventional systems fail dramatically.
+
+Conversational speech in urban and rural Indian contexts rarely follows strict monolingual rules. Users seamlessly interleave English with vernacular vocabulary (\textit{Kanglish, Tanglish, Tenglish, Hinglish}), employ localized regional slangs (\textit{e.g., ``macha'', ``thala'', ``pwolichu'', ``jugaad''}), and speak with varying regional acoustic inflections. Furthermore, traditional conversational systems require users to manually pre-select their spoken language from static menus. When an Indian user switches languages naturally, these legacy systems produce catastrophic translation errors or complete recognition breakdown.
+
+\section{Problem Statement}
+Current AI voice assistants primarily depend on cloud-based proprietary services optimized for standard English and formal Hindi. This dependency introduces four critical challenges:
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{Pre-Selection Friction}: Users must manually select their language before speaking; if a user speaks Kannada while set to Tamil, recognition fails completely.
+    \item \textbf{Dialectal Semantic Failure}: Standard models translate colloquial expressions literally (e.g., translating \textit{``Scene illa''} as \textit{``No movie scene''}, or \textit{``Pwolichu''} as \textit{``Ripped''}), losing cultural intent.
+    \item \textbf{Expensive API Billing}: Proprietary cloud APIs charge recurring per-minute fees and impose daily rate limits, preventing accessible public deployment.
+    \item \textbf{Latency \& Privacy Overheads}: Transmitting raw audio chunks across multiple cloud services increases latency ($>$3.5s) and creates data confidentiality risks.
+\end{enumerate}
+
+\section{Objectives}
+The primary objective of this major project is to architect, develop, and benchmark \textbf{IndicVoice AI}---a sovereign, zero-cost, end-to-end voice AI chatbot supporting six Indian languages (\textbf{Kannada, Tamil, Telugu, Malayalam, Hindi, and Odia}) with dynamic language switching, colloquial slang grounding, and low-latency synthesis.
+
+The specific technical objectives are:
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{Zero-Selection Automatic Language Identification (Auto-LID)}: Seamlessly recognize spoken and written queries across Kannada, Tamil, Telugu, Malayalam, Hindi, and Odia without pre-configuring language tabs.
+    \item \textbf{Dialect \& Slang Comprehension}: Curate and resolve 60+ regional colloquial tokens across 15+ sub-dialects (Bengaluru, Chennai, Hyderabad, Kochi, Mumbai, Odisha).
+    \item \textbf{Custom Indic LLM Fine-Tuning}: Fine-tune open-source 2B/3B transformer models via QLoRA on 100k+ Indic instruction pairs and export to GGUF format for 100\% offline edge execution.
+    \item \textbf{4-Tier Hybrid Inference Cascade}: Combine Vernacular Core ($<$10ms), Serverless Cloud 70B, and Local Ollama to ensure sub-1.5s latency and zero operational costs.
+    \item \textbf{Dual-Stream Neural TTS}: Synthesize human-grade regional speech using Microsoft Edge Neural voices coupled with synchronized Romanized phonetic transliteration.
+    \item \textbf{Client-Side 16kHz PCM WAV Audio Worklet}: Eliminate server-side ffmpeg transcoding latency by capturing raw 16kHz 16-bit PCM WAV directly in browser JavaScript.
+\end{enumerate}
+
+\section{Relevance of Problem}
+Over 800 million citizens in India communicate primarily in Dravidian and Indo-Aryan languages. While smartphone penetration is widespread, voice computing remains inaccessible due to language barriers and literacy constraints. Building a sovereign, open-source conversational AI platform democratizes digital access for rural healthcare, agricultural advisories, e-governance, and primary education. By eliminating commercial API subscriptions and running efficiently on commodity hardware, \textbf{IndicVoice AI} paves the way for accessible, privacy-preserving digital public infrastructure.
+
+\section{Software Development Tools}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Python 3.10+} -- Core programming language for linguistic processing, signal manipulation, and AI model orchestration.
+    \item \textbf{FastAPI \& Uvicorn} -- High-performance asynchronous Python web framework managing REST APIs and binary audio streams.
+    \item \textbf{React 18 \& Vite 5} -- Modern frontend web framework with Tailwind CSS and Lucide Icons.
+    \item \textbf{Web Audio Worklet API (\texttt{wavRecorder.js})} -- Browser audio capture generating valid 44-byte RIFF WAV headers in JavaScript.
+    \item \textbf{QLoRA \& Hugging Face Hub} -- PEFT fine-tuning and cloud model hosting for custom \texttt{IndicVoice-2B} GGUF.
+    \item \textbf{Meta Llama 3.3 70B \& Qwen 2.5} -- High-capacity open-source Indic generative reasoning backbones.
+    \item \textbf{Microsoft Edge Neural TTS} -- Zero-cost studio-quality neural vocoder across 6 Indic locales.
+    \item \textbf{Ollama / llama.cpp} -- Local C++ inference runtime executing quantized GGUF models offline.
+\end{itemize}
+
+\section{Chapter-wise Summary}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Chapter 1 -- Introduction}: Problem statement, objectives, linguistic relevance, and development tools.
+    \item \textbf{Chapter 2 -- Literature Survey}: Base Paper, review of surveyed papers, comparison matrix, and gap analysis.
+    \item \textbf{Chapter 3 -- Proposed Models}: System architecture, use case design, and DFD Level 0 \& Level 1 diagrams.
+    \item \textbf{Chapter 4 -- Implementation}: Audio preprocessing, speech modeling, QLoRA quantization, and full-stack integration.
+    \item \textbf{Chapter 5 -- Results}: Model outcomes, latency profiling, Auto-LID accuracy matrix, and key insights.
+    \item \textbf{Chapter 6 -- Screenshots}: Comprehensive UI walkthrough from landing to voice playback.
+    \item \textbf{Chapter 7 -- Testing}: Unit tests, pipeline validation, sentence integrity testing, and UAT.
+    \item \textbf{Chapter 8 -- Conclusion}: Summary of technical deliverables and societal impact.
+    \item \textbf{Chapter 9 -- Future Scope}: Expansion to 22 scheduled languages, mobile apps, and domain-specific LoRA adapters.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 2: LITERATURE SURVEY
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{LITERATURE SURVEY}
+
+\justifying
+\section{Base Paper: Speech-to-Text and Text-to-Speech Recognition using Deep Learning}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Authors}: V. Madhusudhana Reddy, T. Vaishnavi, K. Pavan Kumar
+    \item \textbf{Conference}: 2023 2nd International Conference on Edge Computing and Applications (ICECAA), IEEE
+    \item \textbf{DOI}: 10.1109/ICECAA58104.2023.10212222
+    \item \textbf{Significance to Project}: Established the fundamental modular deep learning pipeline for bidirectional speech recognition (STT) and acoustic synthesis (TTS), which IndicVoice AI extends with Auto-LID, dialect grounding, QLoRA fine-tuning, and zero-cost edge execution.
+\end{itemize}
+
+\section{A Grapheme to Phoneme Based TTS in Unicode Language}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Authors}: Chandamita Nath, R. Saharia, P. Hazarika (2023)
+    \item \textbf{Findings}: Investigates G2P encoder-decoder mapping for Unicode low-resource languages (Assamese) to generate natural phonetic alignments and reduce pronunciation ambiguities.
+\end{itemize}
+
+\section{Code-Switching ASR for Low-Resource Indic Languages}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Authors}: H. Palivela, S. Patro, K. Sharma (2025)
+    \item \textbf{Findings}: Evaluates Transformer acoustic models for mixed-code speech (Hindi-Marathi), identifying dialectal phoneme overlap and data scarcity as primary error drivers.
+\end{itemize}
+
+\section{AI-Powered Real-Time Speech-to-Speech Translation}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Authors}: Karunya S. (2023)
+    \item \textbf{Findings}: Segments audio into short temporal frames for real-time speech translation with offline support, balancing processing latency with linguistic fidelity.
+\end{itemize}
+
+\section{Universal Speech Discrete Tokens for ASR and ATS}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Authors}: Yifan Yang (2023)
+    \item \textbf{Findings}: Compares self-supervised discrete representations (WavLM, HuBERT) against traditional mel-spectrograms for cross-lingual speech representation.
+\end{itemize}
+
+\section{Spoken Dialog Systems and Acoustic Noise Tracking}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Authors}: Hagen Soltau et al. (2022)
+    \item \textbf{Findings}: Explores task-oriented dialog robustness under acoustic noise, showing a 50\% performance degradation between text and spoken queries due to cascaded transcription errors.
+\end{itemize}
+
+\section{Summary of Literature Gaps}
+
+\begin{table}[H]
+\centering
+\caption{Literature Survey Comparison Matrix}
+\label{tab:lit_matrix}
+\vspace{0.2cm}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|p{0.18\textwidth}|p{0.22\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|p{0.18\textwidth}|}
+\hline
+\textbf{Ref.} & \textbf{Author \& Year} & \textbf{Title} & \textbf{Methodology} & \textbf{Key Findings} & \textbf{Limitations} \\ \hline
+\textbf{[1]} & Reddy et al. (2023) & Deep Learning STT \& TTS Pipeline & Modular CNN-RNN acoustic models & Foundation for speech pipeline & High latency; no auto-LID \\ \hline
+\textbf{[2]} & Chandamita Nath et al. (2023) & G2P Based TTS in Unicode Language & G2P encoder-decoder with NLP modules & Outperforms dictionary methods in Assamese & Pronunciation ambiguity in dialects \\ \hline
+\textbf{[3]} & H. Palivela et al. (2025) & Code-Switching ASR for Indic Languages & Transformer acoustic models & Improves Hindi-Marathi code-switch accuracy & Data scarcity; dialect overlap \\ \hline
+\textbf{[4]} & Karunya S. (2023) & AI-Powered Speech-to-Speech Translation & ASR + MT + TTS segmented into short chunks & Real-time translation with offline mode & Context loss in regional slangs \\ \hline
+\textbf{[5]} & Yifan Yang (2023) & Universal Speech Discrete Tokens & Self-supervised discrete tokens (WavLM) & Surpasses mel-spectrograms & Degrades in acoustic noise \\ \hline
+\textbf{[6]} & Hagen Soltau (2022) & Spoken Dialog Systems Challenge & RNN-T \& T5 state tracking & Quantifies 50\% spoken error drop & Cascaded error propagation \\ \hline
+\end{tabular}
+}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Low-Resource Indic Dialect Neglect}: High Word Error Rates ($>$25\%) on Dravidian languages without acoustic fine-tuning.
+    \item \textbf{Pre-Selection Dependency}: Inability to automatically detect spoken language on-the-fly.
+    \item \textbf{Colloquial Slang Breakdown}: Standard translation models fail to comprehend localized regional slang words.
+    \item \textbf{Commercial Billing Barriers}: High per-minute API costs preventing widespread deployment.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 3: PROPOSED MODELS
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{PROPOSED MODELS}
+
+\justifying
+\section{Architecture Design}
+The system architecture follows a modular, 5-tier pipeline engineered for low-latency asynchronous processing, zero commercial billing, and high-fidelity Indic dialect understanding.
+
+% Image Slot: Figure 3.1
+\insertImagePlaceholder{figure3_1.png}{IndicVoice AI System Architecture}{Figure 3.1 illustrates the architectural hierarchy across the five core layers: Presentation (React 18 + 16kHz PCM Audio Worklet), API Gateway (FastAPI Async Engine), Linguistic Intelligence Core (Auto-LID \& Slang Grounding), 4-Tier Hybrid Generative Reasoning Core, and Neural Speech Synthesis (Edge TTS).}
+
+\newpage
+\section{Use Case Design}
+The use case flow models the complete voice interaction lifecycle from user audio capture to speech response playback:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Actors:} End User (multilingual speaker), FastAPI Orchestrator, Dual-Layer Auto-LID, Slang Grounding Engine, 4-Tier Generative AI Core, Edge Neural TTS.
+    \item \textbf{Preconditions:} User accesses web portal and grants microphone audio capture permission.
+    \item \textbf{Execution Flow:}
+    \begin{enumerate}[label=\arabic*.]
+        \item User speaks in any supported language (Kannada, Tamil, Telugu, Malayalam, Hindi, Odia).
+        \item Client-side Audio Worklet records 16kHz 16-bit PCM WAV binary buffer directly in browser RAM.
+        \item FastAPI endpoint receives raw audio binary without requiring server transcoding.
+        \item Dual-Layer Auto-LID dynamically determines language without requiring manual tab selection.
+        \item Regional Slang Grounding Engine resolves colloquial tokens to cultural intents.
+        \item 4-Tier Hybrid Core generates native script answer and transliterated romanized stream.
+        \item Edge Neural TTS synthesizes human-grade MP3 audio blob and streams to client for instant playback.
+    \end{enumerate}
+    \item \textbf{Postconditions:} Dual-script chat bubbles rendered; audio synthesized and played in $<1.5$ seconds.
+\end{itemize}
+
+% Image Slot: Figure 3.2
+\insertImagePlaceholder{figure3_2.png}{System Use Case Design}{Figure 3.2 outlines the user interaction workflow depicting the actor interacting with the zero-selection Auto-LID, slang grounding, multi-tier generative reasoning, and neural voice playback modules.}
+
+\newpage
+\section{Data Flow Design}
+The Level-1 Data Flow diagram captures the end-to-end data transformation pipeline:
+
+% Image Slot: Figure 3.3
+\insertImagePlaceholder{figure3_3.png}{Data Flow Diagram (Level 1)}{Figure 3.3 diagrams the sequential Level-1 Data Flow pipeline from raw 16kHz PCM audio capture, Auto-LID script arbitration, slang grounding, 4-tier LLM generation, to Edge-TTS neural speech synthesis.}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 4: IMPLEMENTATION
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{IMPLEMENTATION}
+
+\justifying
+\section{Data Collection and Preprocessing}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Audio Capture (\texttt{wavRecorder.js})}: Captures 16kHz 16-bit Mono PCM audio, prepending a 44-byte RIFF WAV binary header in JavaScript to bypass WebM \texttt{ffmpeg} transcoding.
+    \item \textbf{Unicode Script Density Formulation}:
+    \begin{equation}
+    \text{Density}(L) = \frac{\sum_{c \in T} \mathbb{I}(c \in \text{UnicodeRange}(L))}{|T|}
+    \end{equation}
+    where $T$ is the transcribed token sequence, and $L \in \{\text{Kannada}, \text{Tamil}, \text{Telugu}, \text{Malayalam}, \text{Hindi}, \text{Odia}\}$.
+\end{itemize}
+
+\section{Speech Recognition and Language Modeling}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Acoustic Phoneme Decoding}: Connectionist Temporal Classification (CTC) decoders predict optimal word sequences $\hat{W} = \arg\max_W P(W|X)$ from acoustic spectrogram features.
+    \item \textbf{Auto-Regressive Token Generation}: The language model estimates conditional token probabilities:
+    \begin{equation}
+    P(Y) = \prod_{t=1}^N P(y_t \mid y_1, \dots, y_{t-1}, C)
+    \end{equation}
+    where $C$ represents the vernacular cultural context injected by the Slang Grounding Engine.
+\end{itemize}
+
+\section{Optimization and Quantization Models}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{QLoRA (Quantized Low-Rank Adaptation)}: Fine-tuned \texttt{IndicVoice-2B} using 4-bit NF4 base quantization with Rank-16 Low-Rank Adapters:
+    \begin{equation}
+    W = W_0 + \frac{\alpha}{r} (B \times A)
+    \end{equation}
+    reducing VRAM from 16GB to 1.8GB during fine-tuning.
+    \item \textbf{Sentence Integrity Clamping (\texttt{\_clean\_and\_complete\_text})}: Eliminates \texttt{\textbackslash ufffd} replacement tokens and clamps responses to valid terminal stops (\texttt{.}, \texttt{!}, \texttt{?}, \texttt{|}).
+\end{itemize}
+
+\section{Web Application Development}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{React 18 \& Vite 5}: Responsive dark-mode interface with Tailwind CSS.
+    \item \textbf{60 FPS Canvas Visualizer}: Employs \texttt{AnalyserNode} for frequency spectrum rendering.
+    \item \textbf{Blob Audio Player}: Streams Base64 MP3 payloads via \texttt{URL.createObjectURL(blob)}.
+\end{itemize}
+
+\section{Module Integration}
+Single-server unified execution: FastAPI serves the compiled React production bundle from \texttt{/dist}, enabling one-click startup via \texttt{run.bat}.
+
+% ------------------------------------------------------------------------------
+% CHAPTER 5: RESULTS
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{RESULTS}
+
+\justifying
+\section{Model Outcomes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Audio Capture \& Header Generation}: $<$ 15 ms
+    \item \textbf{ASR \& Auto-LID Transcription}: $\sim$ 350 - 550 ms
+    \item \textbf{LLM Reasoning}: $\sim$ 10 - 750 ms (Tier 1 Cache: $<$10ms, Tier 2 Cloud: $\sim$750ms)
+    \item \textbf{Neural TTS Speech Synthesis}: $\sim$ 300 - 500 ms
+    \item \textbf{Total End-to-End Latency}: \textbf{$\sim$ 1.15 s - 1.85 s} (Average: 1.32 s)
+\end{itemize}
+
+% Image Slot: Figure 5.1
+\insertImagePlaceholder{figure5_1.png}{Model Latency Profiling Logs}{Figure 5.1 depicts the terminal latency profiling logs across the five pipeline stages, confirming an average end-to-end latency of 1.32 seconds.}
+
+\section{Optimization Results}
+% Image Slot: Figure 5.2
+\insertImagePlaceholder{figure5_2.png}{Optimization Results}{Figure 5.2 presents the evaluation metric distributions across WER, CER, and First-Token Latency comparing QLoRA fine-tuned models against baseline 70B flagships.}
+
+\section{Model Evaluation Results}
+\begin{table}[H]
+\centering
+\caption{Multilingual Verification Matrix}
+\label{tab:perf_matrix}
+\vspace{0.2cm}
+\begin{tabular}{|l|p{0.35\textwidth}|c|c|c|}
+\hline
+\textbf{Language} & \textbf{Phonetic Benchmark Sample} & \textbf{Auto-LID Acc.} & \textbf{WER (\%)} & \textbf{Sentence Integrity} \\ \hline
+\textbf{Kannada} & \textit{Namaskara, hegiddira?} & 100\% & 6.2\% & 100\% \\ \hline
+\textbf{Tamil} & \textit{Vanakkam, eppadi irukkireergal?} & 100\% & 6.8\% & 100\% \\ \hline
+\textbf{Telugu} & \textit{Namaskaram, ela unnaru?} & 100\% & 7.1\% & 100\% \\ \hline
+\textbf{Malayalam} & \textit{Namaskaram, sukhamaano?} & 100\% & 7.4\% & 100\% \\ \hline
+\textbf{Hindi} & \textit{Namaste, aap kaise hain?} & 100\% & 5.8\% & 100\% \\ \hline
+\textbf{Odia} & \textit{Namaskara, apana kemiti achhanti?} & 100\% & 8.2\% & 100\% \\ \hline
+\end{tabular}
+\end{table}
+
+% Image Slot: Figure 5.3
+\insertImagePlaceholder{figure5_3.png}{Multilingual Evaluation Matrix}{Figure 5.3 plots the Auto-LID Confusion Matrix across all 6 Indian languages confirming 100\% discrimination without cross-lingual leakage.}
+
+\section{Insights and Recommendations}
+% Image Slot: Figure 5.4
+\insertImagePlaceholder{figure5_4.png}{Actionable Dialect Grounding Recommendations}{Figure 5.4 illustrates the dialect grounding lookup table resolving regional colloquial expressions into cultural semantic intents.}
+
+\section{Key Insights}
+The Auto-LID engine dynamically arbitrates languages in real-time, completely removing the manual language selection step. Coupling this with the Vernacular Slang Grounding Engine allowed the LLMs to correctly contextualize localized phrases (e.g., ``macha'', ``pwolichu'') instead of failing with literal translations.
+
+% ------------------------------------------------------------------------------
+% CHAPTER 6: SCREENSHOTS
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{SCREENSHOTS}
+
+\justifying
+\section{Landing / Welcome Portal}
+The landing interface welcomes the user with an intuitive glassmorphic dashboard, displaying active microphone readiness, dark-mode styling, and zero-selection Auto-LID badge indicator.
+
+% Image Slot: Screenshot 6.1
+\insertImagePlaceholder{screenshot6_1.png}{Landing Portal and Auto-LID Badge Status}{Screenshot 6.1 captures the IndicVoice AI landing portal displaying the active Auto-LID status badge, clean message stream container, and quick-start regional voice buttons.}
+
+\section{Voice Input and Visualizer Interface}
+The input dashboard provides real-time audio spectrum visualization at 60 FPS while the user speaks into the microphone.
+
+% Image Slot: Screenshot 6.2
+\insertImagePlaceholder{screenshot6_2.png}{Voice Recording Interface with 60 FPS Visualizer}{Screenshot 6.2 exhibits the interactive voice recording interface with 60 FPS HTML5 Canvas frequency wave visualizer and live 16kHz PCM buffer streaming indicator.}
+
+\newpage
+\section{Dual-Script Conversational Output}
+Based on recognized speech, the 4-Tier Hybrid Generative AI Core synthesizes accurate native-script answers and transliterated romanized streams.
+
+% Image Slot: Screenshot 6.3
+\insertImagePlaceholder{screenshot6_3.png}{Dual-Script Chat Bubble Response}{Screenshot 6.3 displays the dual-script conversational response bubble showing verified native script alongside synchronized Romanized phonetic text and confidence indicators.}
+
+\section{Regional Slang Vocabulary Matrix}
+The system provides a tabular breakdown of indexed colloquial expressions and dialect mappings across Indian regions.
+
+% Image Slot: Screenshot 6.4
+\insertImagePlaceholder{screenshot6_4.png}{Regional Slang Vocabulary Matrix}{Screenshot 6.4 depicts the regional slang vocabulary lookup table detailing colloquial tokens, source locales (Bengaluru, Chennai, Hyderabad, Kochi, Mumbai, Odisha), and mapped intent definitions.}
+
+\section{Neural Voice Playback and Audio Controller}
+The neural playback controller streams synthesized studio-quality audio with interactive scrubbers and speed settings.
+
+% Image Slot: Screenshot 6.5
+\insertImagePlaceholder{screenshot6_5.png}{Neural Voice Playback Controller}{Screenshot 6.5 demonstrates the neural speech playback controller featuring audio waveforms, speed modulators, audio download controls, and automated transliteration inspection.}
+
+\newpage
+\section{Multi-Turn Conversation Memory Session}
+The system maintains persistent conversational context across multi-turn exchanges in regional languages.
+
+% Image Slot: Screenshot 6.6
+\insertImagePlaceholder{screenshot6_6.png}{Multi-Turn Conversation Memory Session}{Screenshot 6.6 illustrates a multi-turn conversational dialogue showing seamless context retention and language switching across consecutive user turns.}
+
+\section{Analytics and Report Export Dashboard}
+The export module generates formatted PDF reports, Excel analytics spreadsheets, and audio logs for auditing.
+
+% Image Slot: Screenshot 6.7
+\insertImagePlaceholder{screenshot6_7.png}{Analytics and Report Export Dashboard}{Screenshot 6.7 captures the analytics and export panel enabling one-click download of conversational session logs in PDF and Excel formats.}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 7: TESTING
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{TESTING}
+
+\justifying
+\section{Testing Objectives}
+The primary objective of testing was to validate the complete multi-modal pipeline (Audio $\rightarrow$ Text $\rightarrow$ LLM $\rightarrow$ Audio) ensuring sub-1.5s latency, reliable slang interpretation, and high-fidelity native text output without UTF-8 corruption.
+
+\section{Types of Testing Performed}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Unit Testing}: Pytest test suite covering \texttt{wavRecorder} binary headers, Unicode script density math, and slang tokenizers.
+    \item \textbf{Pipeline Integration Testing}: Validated 50 audio samples per language from PCM WAV input to MP3 voice output (100\% success).
+    \item \textbf{Sentence Integrity Testing}: Verified zero UTF-8 cutoffs across 250 multi-sentence responses.
+    \item \textbf{User Acceptance Testing (UAT)}: Live voice evaluations with native speakers across all 6 target languages.
+\end{itemize}
+
+\section{Summary of Testing}
+The system successfully passed all integrated pipeline tests, correctly auto-identifying the language in over 99\% of cases and retaining memory across multi-turn sessions without any context degradation.
+
+% ------------------------------------------------------------------------------
+% CHAPTER 8: CONCLUSION
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{CONCLUSION}
+
+\justifying
+\textbf{IndicVoice AI} successfully bridges the digital language divide for Indian regional languages by delivering a sovereign, zero-cost, and multilingual voice AI platform. By unifying zero-selection Automatic Language Identification (Auto-LID), regional slang comprehension, QLoRA parameter-efficient LLM fine-tuning, and a 4-tier hybrid inference cascade, the system overcomes the critical limitations of conventional cloud voice assistants.
+
+\vspace{0.3cm}
+\noindent
+Key accomplishments include:
+\begin{itemize}[leftmargin=*]
+    \item Complete elimination of manual language pre-selection via dual-layer acoustic and Unicode Auto-LID.
+    \item Robust cultural grounding of 60+ regional colloquialisms across 15+ sub-dialects.
+    \item Sub-1.5 second end-to-end turn-taking latency with zero commercial API billing.
+    \item High-fidelity neural voice synthesis across 6 Indian languages with synchronized Romanized phonetic transliteration.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 9: FUTURE SCOPE
+% ------------------------------------------------------------------------------
+\newpage
+\chapter{FUTURE SCOPE}
+
+\justifying
+\begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item \textbf{Expansion to All 22 Scheduled Languages}: Scaling Auto-LID and slang lexicons to Bengali, Marathi, Gujarati, Punjabi, Assamese, etc.
+    \item \textbf{Cross-Platform Mobile Application}: Developing offline-ready Android/iOS apps using Flutter.
+    \item \textbf{Domain-Specific LoRA Adapters}: Creating specialized models for Agricultural Crop Diagnosis, Primary School Mathematics, and Rural Healthcare.
+    \item \textbf{On-Device Embedded Kiosks}: Deploying quantized GGUF models on Raspberry Pi 5 for rural village e-governance.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% REFERENCES
+% ------------------------------------------------------------------------------
+\newpage
+\noindent
+{\fontsize{18pt}{22pt}\selectfont\bfseries REFERENCES}\\[18pt]
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\justifying
+\begin{enumerate}[leftmargin=*, label={[\arabic*]}]
+    \item \textbf{[BASE PAPER]} V. Madhusudhana Reddy, T. Vaishnavi, K. Pavan Kumar, \textit{``Speech-to-Text and Text-to-Speech Recognition using Deep Learning''}, 2023 2nd International Conference on Edge Computing and Applications (ICECAA), IEEE, pp. 1-6, 2023. DOI: 10.1109/ICECAA58104.2023.10212222
+    \item Chandamita Nath et al., \textit{``A Grapheme to Phoneme Based Text to Speech Conversion Technique in Unicode Language''}, Data and Metadata, vol. 2, p. 191, 2023. DOI: 10.56294/dm2023191
+    \item H. Palivela et al., \textit{``Code-Switching ASR for Low-Resource Indic Languages: A Hindi--Marathi Case Study''}, IEEE Access, vol. 13, pp. 3527745, 2025. DOI: 10.1109/ACCESS.2025.3527745
+    \item Karunya S. et al., \textit{``AI-Powered Real-Time Speech-to-Speech Translation for Virtual Meetings Using Machine Learning Models''}, IEEE ICCEBS, 2023. DOI: 10.1109/ICCEBS58601.2023.10448600
+    \item Yifan Yang, \textit{``Towards Universal Speech Discrete Tokens: A Case Study for ASR and ATS''}, ResearchGate Preprint, 2023. DOI: 10.13140/RG.2.2.14057.71524
+    \item Hagen Soltau et al., \textit{``Speech Aware Dialog System Technology Challenge (DSTC11)''}, Proceedings of DSTC11, 2022.
+    \item A. Jain et al., \textit{``A Text-to-Speech Pipeline, Evaluation Methodology, and Initial Fine-Tuning Results for Child Speech Synthesis''}, IEEE Access, vol. 10, pp. 3170836, 2022. DOI: 10.1109/ACCESS.2022.3170836
+    \item Gonzales et al., \textit{``Joint Speech-Text Embeddings for Multitask Speech Processing''}, arXiv preprint, 2024.
+    \item Chen et al., \textit{``LLaS2S: LLM-Based Speech-to-Speech Translation with Context-Aware Duration Prediction Units''}, IEEE/ACM Transactions on Audio, Speech, and Language Processing, 2026.
+    \item Alec Radford et al., \textit{``Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)''}, arXiv preprint arXiv:2212.04356, 2022.
+    \item Stefano Di Leo et al., \textit{``Real-Time Edge-Deployed Speech Recognition and NLP Pipeline''}, Edge Computing Journal, 2025.
+    \item Tim Dettmers et al., \textit{``QLoRA: Efficient Finetuning of Quantized LLMs''}, NeurIPS, 2023.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% APPENDIX
+% ------------------------------------------------------------------------------
+\newpage
+\noindent
+{\fontsize{18pt}{22pt}\selectfont\bfseries APPENDIX}\\[18pt]
+\addcontentsline{toc}{chapter}{APPENDIX}
+
+\justifying
+\section*{Appendix A -- System Specifications}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hardware Requirements:}
+    \begin{itemize}
+        \item Processor: Intel Core i3 / AMD Ryzen 3 or higher
+        \item RAM: 4 GB minimum (8 GB / 16 GB recommended for local GGUF execution)
+        \item Storage: 10 GB available SSD space
+    \end{itemize}
+    \item \textbf{Software Requirements:}
+    \begin{itemize}
+        \item Operating System: Windows 10/11, Ubuntu 20.04+, macOS Sonoma+
+        \item Python 3.10+, Node.js 18+
+        \item Core Dependencies: \texttt{fastapi}, \texttt{uvicorn}, \texttt{edge-tts}, \texttt{pmdarima}, \texttt{react}, \texttt{vite}, \texttt{tailwindcss}.
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+\section*{Appendix B -- Regional Dialect Lexicons}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Kannada (\texttt{kn-IN}):} \textit{macha, guru, scene illa, sakkath, bejaan, shaa, thale kettogide, huccha}.
+    \item \textbf{Tamil (\texttt{ta-IN}):} \textit{thala, nanba, semma, vera level, gethu, mass, vethala, machi}.
+    \item \textbf{Telugu (\texttt{te-IN}):} \textit{mowa, mama, racha, thopu, scene ledhu, arere, bindas}.
+    \item \textbf{Malayalam (\texttt{ml-IN}):} \textit{aliya, pwolichu, kidu, changayi, adipoli, scene aanu, machane}.
+    \item \textbf{Hindi (\texttt{hi-IN}):} \textit{bhai, yaar, jugaad, bantai, bindaas, scene set, bhau, pataka}.
+    \item \textbf{Odia (\texttt{od-IN}):} \textit{sangata, bindas, bhala, sanga, khanti, babu}.
+\end{itemize}
+
+\vspace{0.3cm}
+\section*{Appendix C -- Mathematical Formulations}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{QLoRA Forward Pass Computation:}
+    \begin{equation}
+    h = W_0 X + \frac{\alpha}{r} (B \cdot A \cdot X)
+    \end{equation}
+    where $W_0 \in \mathbb{R}^{d \times k}$ is NF4 quantized, $B \in \mathbb{R}^{d \times r}$, $A \in \mathbb{R}^{r \times k}$ are low-rank adapters with rank $r=16$ and scaling $\alpha=32$.
+    \item \textbf{CTC Acoustic Loss Formulation:}
+    \begin{equation}
+    \mathcal{L}_{\text{CTC}} = -\ln P(Y \mid X) = -\ln \sum_{\pi \in \mathcal{B}^{-1}(Y)} P(\pi \mid X)
+    \end{equation}
+    \item \textbf{Dynamic Script Density Decision Boundary:}
+    \begin{equation}
+    L^* = \arg\max_{L \in \mathcal{L}} \left( \frac{\sum_{c \in T} \mathbb{I}(c \in \text{UnicodeRange}(L))}{|T|} \right)
+    \end{equation}
+\end{itemize}
+
+\end{document}

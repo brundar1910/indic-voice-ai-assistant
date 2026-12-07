@@ -1,0 +1,91 @@
+{
+  "language": "Hindi",
+  "code": "hi",
+  "dialects": [
+    "Mumbai / Bambaiya Tapori",
+    "Delhi / NCR Street Slang",
+    "UP / Bihar Colloquial"
+  ],
+  "slangs": [
+    {
+      "slang": "बंटाई",
+      "romanized": "Bantai",
+      "region": "Mumbai / Bambaiya",
+      "meaning": "Brother / Close buddy / Homeboy.",
+      "example_native": "क्या बोलती बंटाई की पब्लिक?",
+      "example_romanized": "Kya bolti bantai ki public?",
+      "example_meaning": "What's up bro and my people?",
+      "synonyms": ["Bhai", "Dost", "Lala", "Boss"]
+    },
+    {
+      "slang": "जुगाड़",
+      "romanized": "Jugaad",
+      "region": "Pan-India Hindi",
+      "meaning": "A clever, non-conventional innovative hack or workaround to solve a problem.",
+      "example_native": "कोई जुगाड़ लगाओ और काम बनाओ!",
+      "example_romanized": "Koi jugaad lagao aur kaam banao!",
+      "example_meaning": "Find some smart hack and get the job done!",
+      "synonyms": ["Trick", "Solution", "Hack"]
+    },
+    {
+      "slang": "बवाल",
+      "romanized": "Bawaal",
+      "region": "UP / Bihar / Delhi",
+      "meaning": "Extraordinary / Mind-blowing or major excitement.",
+      "example_native": "ये फिल्म एकदम बवाल है भाई!",
+      "example_romanized": "Ye film ekdum bawaal hai bhai!",
+      "example_meaning": "This movie is completely mind-blowing bro!",
+      "synonyms": ["Ghazab", "Dhamaka", "Khatarnak"]
+    },
+    {
+      "slang": "झकास",
+      "romanized": "Jhakaas",
+      "region": "Mumbai Tapori",
+      "meaning": "Superb, fantastic, first-class.",
+      "example_native": "बिरयानी का स्वाद एकदम झकास था!",
+      "example_romanized": "Biryani ka swad ekdum jhakaas tha!",
+      "example_meaning": "The biryani tasted absolutely superb!",
+      "synonyms": ["First class", "Lajawab", "Kadak"]
+    },
+    {
+      "slang": "बिंदास",
+      "romanized": "Bindass",
+      "region": "Mumbai / Pan-India",
+      "meaning": "Carefree, chilled out, without worries.",
+      "example_native": "टेंशन मत ले, बिंदास एन्जॉय कर!",
+      "example_romanized": "Tension mat le, bindass enjoy kar!",
+      "example_meaning": "Don't take tension, chill out and enjoy!",
+      "synonyms": ["Chill", "Mast", "Fikar not"]
+    },
+    {
+      "slang": "सीन बन गया",
+      "romanized": "Scene ban gaya",
+      "region": "Delhi / NCR",
+      "meaning": "Plans got finalized / Evening plan got set.",
+      "example_native": "आज शाम को चाय का सीन बन गया भाई!",
+      "example_romanized": "Aaj shaam ko chai ka scene ban gaya bhai!",
+      "example_meaning": "The evening tea plan is finalized bro!",
+      "synonyms": ["Plan set", "Mahol ban gaya"]
+    },
+    {
+      "slang": "मस्त",
+      "romanized": "Mast",
+      "region": "Standard Colloquial",
+      "meaning": "Awesome / Delightful.",
+      "example_native": "मौसम एकदम मस्त हो गया है!",
+      "example_romanized": "Mausam ekdum mast ho gaya hai!",
+      "example_meaning": "The weather has become awesome!",
+      "synonyms": ["Badhiya", "Zabardast", "Jhakaas"]
+    },
+    {
+      "slang": "गजब",
+      "romanized": "Ghazab",
+      "region": "Hindi Heartland",
+      "meaning": "Astonishing / Spectacular.",
+      "example_native": "गजब परफॉरमेंस दिया भाई ने!",
+      "example_romanized": "Ghazab performance diya bhai ne!",
+      "example_meaning": "Brother gave a spectacular performance!",
+      "synonyms": ["Bawaal", "Khatarnak", "Lajawab"]
+    }
+  ]
+}

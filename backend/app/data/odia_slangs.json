@@ -1,0 +1,71 @@
+{
+  "language": "Odia",
+  "code": "or",
+  "dialects": [
+    "Cuttack / Coastal Odisha",
+    "Bhubaneswar Urban",
+    "Puri"
+  ],
+  "slangs": [
+    {
+      "slang": "ସଙ୍ଗାତ",
+      "romanized": "Sangata",
+      "region": "Coastal Odisha / Cuttack",
+      "meaning": "Dear best friend / Soulmate friend (equivalent to 'Macha' / 'Bhai').",
+      "example_native": "ସଙ୍ଗାତ, ଆଜି ସନ୍ଧ୍ୟାରେ କୁଆଡ଼େ ଯିବା?",
+      "example_romanized": "Sangata, aaji sandhyaare kouthiki jiba?",
+      "example_meaning": "Best friend, where are we going this evening?",
+      "synonyms": ["Bhai", "Dost", "Sathi"]
+    },
+    {
+      "slang": "କଣ୍ଟା",
+      "romanized": "Kanta",
+      "region": "Cuttack / Bhubaneswar",
+      "meaning": "Extreme / Dangerous / Mind-blowing in a grand style.",
+      "example_native": "ପଦମ ପୁରା କଣ୍ଟା ହେଇଛି!",
+      "example_romanized": "Padam pura kanta heichi!",
+      "example_meaning": "The movie is mind-blowing!",
+      "synonyms": ["Jhakas", "Khatarnak", "Bawaal"]
+    },
+    {
+      "slang": "ଝକାସ",
+      "romanized": "Jhakas",
+      "region": "Youth Slang",
+      "meaning": "Superb / Fantastic / Top grade.",
+      "example_native": "ଦହିବରା ଆଳୁଦମ ପୁରା ଝକାସ ହେଇଛି!",
+      "example_romanized": "Dahi bara aloo dum pura jhakas heichi!",
+      "example_meaning": "The dahi vada aloo dum is superb!",
+      "synonyms": ["Super", "Kanta", "Bhalare"]
+    },
+    {
+      "slang": "ଭଲରେ",
+      "romanized": "Bhalare",
+      "region": "Coastal Odisha",
+      "meaning": "Nicely / Carefully / Safely.",
+      "example_native": "ଭଲରେ ଭଲରେ ଯାଇକି ପହଞ୍ଚ ସଙ୍ଗାତ।",
+      "example_romanized": "Bhalare bhalare jaiki pahancha sangata.",
+      "example_meaning": "Reach safely and soundly friend.",
+      "synonyms": ["Sundar bhabe", "Aram re"]
+    },
+    {
+      "slang": "ବାପୁରେ",
+      "romanized": "Bapure",
+      "region": "Pan-Odisha",
+      "meaning": "Oh boy! (expression of surprise).",
+      "example_native": "ବାପୁରେ, ଏତେ ବଡ଼ ବିରିୟାନୀ ଥାଳି!",
+      "example_romanized": "Bapure, ete bada biryani thali!",
+      "example_meaning": "Oh boy, such a huge biryani platter!",
+      "synonyms": ["Aare", "Bhaire"]
+    },
+    {
+      "slang": "ଭାବୁ",
+      "romanized": "Bhabu",
+      "region": "Bhubaneswar Urban",
+      "meaning": "Bro / Friendly honorific.",
+      "example_native": "ଭାବୁ, କଣ ଖବର ଆଜି?",
+      "example_romanized": "Bhabu, kana khabara aaji?",
+      "example_meaning": "Bro, what's the news today?",
+      "synonyms": ["Bhai", "Babu"]
+    }
+  ]
+}

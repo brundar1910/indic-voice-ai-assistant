@@ -1,0 +1,132 @@
+{
+  "language": "Telugu",
+  "code": "te",
+  "dialects": [
+    "Telangana / Hyderabadi Telugu",
+    "Coastal Andhra (Godavari / Vizag)",
+    "Rayalaseema Dialect",
+    "Standard Colloquial"
+  ],
+  "slangs": [
+    {
+      "slang": "మోవా / బావ",
+      "romanized": "Mowa / Bava",
+      "region": "All Telugu states / Hyderabad / Andhra",
+      "meaning": "Uncle / Brother-in-law / Bro / Closest buddy",
+      "example_native": "ఏంటి మోవా, ఈరోజు ఎక్కడికి వెళ్దాం?",
+      "example_romanized": "Enti mowa, eeroju ekkadiki veldam?",
+      "example_meaning": "What bro, where shall we go today?",
+      "synonyms": ["Bava", "Mama", "Bhai", "Dosth"]
+    },
+    {
+      "slang": "కేక",
+      "romanized": "Keka",
+      "region": "All Telugu states",
+      "meaning": "Awesome / Roaring / Mind-blowing",
+      "example_native": "ఈ పాట కేక ఉంది మోవా!",
+      "example_romanized": "Ee paata keka undi mowa!",
+      "example_meaning": "This song is awesome bro!",
+      "synonyms": ["Kirrak", "Thop", "Keka puttincharu"]
+    },
+    {
+      "slang": "కిర్రాక్",
+      "romanized": "Kirrak",
+      "region": "Telangana / Hyderabad",
+      "meaning": "Insanely good / Crazy awesome / Lit",
+      "example_native": "బిర్యానీ కిర్రాక్ టేస్ట్ ఉంది భయ్యా!",
+      "example_romanized": "Biryani kirrak taste undi bhayya!",
+      "example_meaning": "The biryani has an insanely good taste bro!",
+      "synonyms": ["Mast", "Keka", "Dhamaka"]
+    },
+    {
+      "slang": "తోపు",
+      "romanized": "Thop",
+      "region": "All Telugu states",
+      "meaning": "Legend / Champion / Genius / Top-notch person",
+      "example_native": "నువ్వు తోపు రా బాబు, ఆ ప్రాబ్లమ్ సాల్వ్ చేసావు!",
+      "example_romanized": "Nuvvu thop ra baabu, aa problem solve chesaavu!",
+      "example_meaning": "You are a champion bro, you solved that problem!",
+      "synonyms": ["King", "Hero", "Toppu"]
+    },
+    {
+      "slang": "ఏంది రా / ఎందుకో",
+      "romanized": "Endi ra",
+      "region": "Telangana / Rayalaseema",
+      "meaning": "What is it man? / What's up?",
+      "example_native": "ఏంది రా ఇంత లేట్ గా వచ్చినావు?",
+      "example_romanized": "Endi ra intha late ga vachinaavu?",
+      "example_meaning": "What man, why did you come so late?",
+      "synonyms": ["Em ra", "Enti ra"]
+    },
+    {
+      "slang": "మస్తు",
+      "romanized": "Mastu / Mastundi",
+      "region": "Telangana / Hyderabad",
+      "meaning": "A lot / Superb / Very pleasant",
+      "example_native": "వెదర్ మస్తు ఉంది ఈరోజు.",
+      "example_romanized": "Weather mastu undi eeroju.",
+      "example_meaning": "The weather is very pleasant/superb today.",
+      "synonyms": ["Baagundi", "Chala baagundi"]
+    },
+    {
+      "slang": "బై",
+      "romanized": "Bhai / Bai",
+      "region": "Hyderabad Telangana",
+      "meaning": "Brother / Friend (Hyderabadi friendly tag)",
+      "example_native": "పోరా భై, నాకెందుకు ఆ టెన్షన్?",
+      "example_romanized": "Pora bhai, naakenduku aa tension?",
+      "example_meaning": "Go away bro / Chill bro, why do I need that tension?",
+      "synonyms": ["Mowa", "Bhayya"]
+    },
+    {
+      "slang": "అవునా / నిజమా",
+      "romanized": "Avuna / Nijama",
+      "region": "All Telugu states",
+      "meaning": "Is that so? / Really?",
+      "example_native": "అవునా! నాకు అసలు తెలీదు.",
+      "example_romanized": "Avuna! Naaku asalu teleedu.",
+      "example_meaning": "Is that so! I didn't know at all.",
+      "synonyms": ["Nijama", "Sare"]
+    },
+    {
+      "slang": "ఏమండీ / ఏవండీ",
+      "romanized": "Emandi / Evandi (Godavari tone)",
+      "region": "Coastal Andhra (Godavari / Krishna)",
+      "meaning": "Respectful calling / Excuse me (signature sweet Godavari honorific)",
+      "example_native": "ఏవండీ, బాగున్నారా? భోజనం చేసారా?",
+      "example_romanized": "Evandi, baagunnara? Bhojanam chesaara?",
+      "example_meaning": "Hello sir/ma'am, how are you? Had your meal?",
+      "synonyms": ["Garoo", "Namaskaram"]
+    },
+    {
+      "slang": "లైట్ తీస్కో",
+      "romanized": "Light theesko",
+      "region": "Hyderabad / All Telugu",
+      "meaning": "Take it easy / Ignore it / Chill out",
+      "example_native": "ఆ చిన్న విషయానికి లైట్ తీస్కో మోవా.",
+      "example_romanized": "Aa chinna vishayaaniki light theesko mowa.",
+      "example_meaning": "Take it easy for that small matter bro.",
+      "synonyms": ["Pattinchukovaddu", "Chill"]
+    },
+    {
+      "slang": "సీన్ లేదు",
+      "romanized": "Scene ledu",
+      "region": "Urban Telugu",
+      "meaning": "No way / No scene / Impossible",
+      "example_native": "అతను వస్తాడనే సీన్ లేదు.",
+      "example_romanized": "Athanu vastaadane scene ledu.",
+      "example_meaning": "There is no chance he will come.",
+      "synonyms": ["Chance ledu"]
+    },
+    {
+      "slang": "ఏమిటి విశేషాలు?",
+      "romanized": "Emiti visheshalu?",
+      "region": "All Telugu",
+      "meaning": "What's the news? / What's up?",
+      "example_native": "చెప్పు మోవా, ఏమిటి విశేషాలు?",
+      "example_romanized": "Cheppu mowa, emiti visheshalu?",
+      "example_meaning": "Tell me bro, what's up with you?",
+      "synonyms": ["Enti sangathulu?"]
+    }
+  ]
+}

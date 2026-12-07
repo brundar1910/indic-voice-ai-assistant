@@ -1,0 +1,91 @@
+{
+  "language": "Malayalam",
+  "code": "ml",
+  "dialects": [
+    "Kochi / Central Kerala",
+    "Travancore / South Kerala",
+    "Malabar / North Kerala"
+  ],
+  "slangs": [
+    {
+      "slang": "അളിയാ",
+      "romanized": "Aliya",
+      "region": "Kochi / Travancore",
+      "meaning": "Brother-in-law or closest best friend (similar to 'Macha' in Kannada/Tamil).",
+      "example_native": "അളിയാ, ഇന്ന് എന്താ പരിപാടി?",
+      "example_romanized": "Aliya, innu entha paripadi?",
+      "example_meaning": "Bro, what is the plan today?",
+      "synonyms": ["Chunk", "Machane", "Bhai"]
+    },
+    {
+      "slang": "ചങ്ക്",
+      "romanized": "Chunk",
+      "region": "Pan-Kerala",
+      "meaning": "Best friend / Heart buddy (someone very close to the heart).",
+      "example_native": "അവൻ എന്റെ ചങ്ക് ആണ് ഡാ!",
+      "example_romanized": "Avan ente chunk aanu da!",
+      "example_meaning": "He is my best buddy man!",
+      "synonyms": ["Aliya", "Best friend", "Udanpirappe"]
+    },
+    {
+      "slang": "പൊളിച്ചു",
+      "romanized": "Pwolichu",
+      "region": "Youth & Social Media Slang",
+      "meaning": "Awesome / Smashed it / Did an extraordinary job.",
+      "example_native": "പടം പൊളിച്ചു മച്ചാനേ!",
+      "example_romanized": "Padam pwolichu machane!",
+      "example_meaning": "The movie was mind-blowing bro!",
+      "synonyms": ["Kidilam", "Kidu", "Vera level", "Super"]
+    },
+    {
+      "slang": "സീൻ ആണ്",
+      "romanized": "Scene aanu",
+      "region": "Kochi / Calicut",
+      "meaning": "It's a serious problem / Intense trouble / Chaos.",
+      "example_native": "ട്രാഫിക് കണ്ടാൽ അറിയാം, ഇവിടെ സീൻ ആണ്!",
+      "example_romanized": "Traffic kandaal ariyaam, ivide scene aanu!",
+      "example_meaning": "Looking at the traffic, it's total chaos here!",
+      "synonyms": ["Pani paali", "Kudungi", "Trouble"]
+    },
+    {
+      "slang": "കിടു",
+      "romanized": "Kidu",
+      "region": "Pan-Kerala",
+      "meaning": "Superb, top notch, excellent.",
+      "example_native": "ഈ ബിരിയാണി കിടു ആയിട്ടുണ്ട്!",
+      "example_romanized": "Ee biryani kidu aayittund!",
+      "example_meaning": "This biryani tastes superb!",
+      "synonyms": ["Pwolichu", "Bombat", "Adipoli"]
+    },
+    {
+      "slang": "പണി പാളി",
+      "romanized": "Pani paali",
+      "region": "Pan-Kerala",
+      "meaning": "Plan backfired completely / Got caught in trouble.",
+      "example_native": "എക്സാം കഴിഞ്ഞപ്പോഴാ മനസ്സിലായത്, പണി പാളി!",
+      "example_romanized": "Exam kazhinjappozha manassilaayathu, pani paali!",
+      "example_meaning": "Realized after the exam that the plan backfired completely!",
+      "synonyms": ["Scene aayi", "Theerthu", "Kudungi"]
+    },
+    {
+      "slang": "മച്ചാനേ",
+      "romanized": "Machane",
+      "region": "Kochi / Malabar",
+      "meaning": "Dear friend / Buddy.",
+      "example_native": "മച്ചാനേ, നമുക്ക് ഒരു ചായ കുടിക്കാം!",
+      "example_romanized": "Machane, namukku oru chaya kudikkaam!",
+      "example_meaning": "Bro, let's have a tea!",
+      "synonyms": ["Aliya", "Bro"]
+    },
+    {
+      "slang": "അടിപൊളി",
+      "romanized": "Adipoli",
+      "region": "Standard Colloquial",
+      "meaning": "Fantastic / Splendid / Marvelous.",
+      "example_native": "പ്രോഗ്രാം അടിപൊളി ആയിരുന്നു!",
+      "example_romanized": "Program adipoli aayirunnu!",
+      "example_meaning": "The program was fantastic!",
+      "synonyms": ["Kidu", "Pwolichu", "Super"]
+    }
+  ]
+}

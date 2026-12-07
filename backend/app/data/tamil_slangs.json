@@ -1,0 +1,132 @@
+{
+  "language": "Tamil",
+  "code": "ta",
+  "dialects": [
+    "Madras Baashai (Chennai Slang)",
+    "Kongu Tamil (Coimbatore / Erode)",
+    "Madurai Slang",
+    "Standard Colloquial"
+  ],
+  "slangs": [
+    {
+      "slang": "மச்சான் / மச்சி",
+      "romanized": "Machan / Machi",
+      "region": "All Tamil Nadu",
+      "meaning": "Brother-in-law / Best friend / Bro",
+      "example_native": "என்ன மச்சான், எப்போ ஊர்ல இருந்து வந்த?",
+      "example_romanized": "Enna machan, eppo oorla irundhu vandha?",
+      "example_meaning": "What bro, when did you come from hometown?",
+      "synonyms": ["Nanba", "Thalaiva", "Thala"]
+    },
+    {
+      "slang": "தலைவா / தல",
+      "romanized": "Thalaiva / Thala",
+      "region": "Chennai / All TN",
+      "meaning": "Leader / Boss / Chief / Bro",
+      "example_native": "வணக்கம் தலைவா, இன்னைக்கு என்ன விசேஷம்?",
+      "example_romanized": "Vanakkam thalaiva, innaiku enna vishesham?",
+      "example_meaning": "Greetings boss! What's special today?",
+      "synonyms": ["Boss", "Nanba"]
+    },
+    {
+      "slang": "வேற லெவல்",
+      "romanized": "Vera level",
+      "region": "All Tamil Nadu",
+      "meaning": "Next level / Top notch / Out of this world",
+      "example_native": "உன் ஐடியா வேற லெவல் பா!",
+      "example_romanized": "Un idea vera level baa!",
+      "example_meaning": "Your idea is next level bro!",
+      "synonyms": ["Semma", "Gethu", "Mass"]
+    },
+    {
+      "slang": "செம்ம",
+      "romanized": "Semma",
+      "region": "All Tamil Nadu",
+      "meaning": "Superb / Awesome / Intense",
+      "example_native": "பிரியாணி செம்ம டேஸ்ட்டா இருக்கு!",
+      "example_romanized": "Biryani semma taste-aa irukku!",
+      "example_meaning": "The biryani is extraordinarily tasty!",
+      "synonyms": ["Vera level", "Super"]
+    },
+    {
+      "slang": "கெத்து",
+      "romanized": "Gethu",
+      "region": "Chennai / Youth Slang",
+      "meaning": "Swag / Style / Pride / Attitude",
+      "example_native": "அவன் என்ட்ரி கெத்தா இருந்துச்சு!",
+      "example_romanized": "Avan entry gethaa irundhuchu!",
+      "example_meaning": "His entry was full of swag and pride!",
+      "synonyms": ["Mass", "Tharu maru"]
+    },
+    {
+      "slang": "அப்டியா",
+      "romanized": "Apdiya",
+      "region": "All Tamil Nadu",
+      "meaning": "Is that so? / Really?",
+      "example_native": "அப்டியா சங்கதி! எனக்கு தெரியாதே.",
+      "example_romanized": "Apdiya sangathi! Enakku theriyaadhe.",
+      "example_meaning": "Is that the matter? I didn't know that.",
+      "synonyms": ["Nijamava", "Aamaava"]
+    },
+    {
+      "slang": "கலாய்க்காத",
+      "romanized": "Kalaikkadha",
+      "region": "Chennai / Youth Slang",
+      "meaning": "Don't roast / Don't pull my leg / Don't tease",
+      "example_native": "சும்மா என்னைய கலாய்ச்சிட்டு இருக்காத மச்சி.",
+      "example_romanized": "Summa ennaiya kalaichittu irukaadha machi.",
+      "example_meaning": "Don't just keep teasing and pulling my leg bro.",
+      "synonyms": ["Vambu pannadha", "Kindal pannadha"]
+    },
+    {
+      "slang": "காண்டு",
+      "romanized": "Gaandu",
+      "region": "Madras Baashai",
+      "meaning": "Irritated / Annoyed / Frustrated",
+      "example_native": "ட்ராபிக் பார்த்து எனக்கு செம்ம காண்டு ஆகுது.",
+      "example_romanized": "Traffic paathu enakku semma gaandu aagudhu.",
+      "example_meaning": "Looking at the traffic, I'm getting super annoyed.",
+      "synonyms": ["Kovam", "Erichal"]
+    },
+    {
+      "slang": "சும்மா நச்சுனு",
+      "romanized": "Summa nachunu",
+      "region": "Chennai / Tamil Cinema Slang",
+      "meaning": "Crisp / Spot on / Perfect",
+      "example_native": "டயலாக் சும்மா நச்சுனு விழுந்துச்சு!",
+      "example_romanized": "Dialogue summa nachunu vizhundhuchu!",
+      "example_meaning": "The dialogue was crisp and spot on!",
+      "synonyms": ["Pakka", "Kharakh"]
+    },
+    {
+      "slang": "தகிடு தத்தோம்",
+      "romanized": "Thagidu thathom",
+      "region": "Madras Baashai",
+      "meaning": "Cheating / Conning / Manipulation",
+      "example_native": "அவன் கிட்ட ஜாக்கிரதையா இரு, தகிடு தத்தோம் பண்ணுவான்.",
+      "example_romanized": "Avan kitta jaakiradhaiyaa iru, thagidu thathom pannuvaan.",
+      "example_meaning": "Be careful with him, he does tricks and cons.",
+      "synonyms": ["Ururol", "Fraud"]
+    },
+    {
+      "slang": "ஏங்க / வாங்க",
+      "romanized": "Eenga / Vaanga (Kongu tone)",
+      "region": "Kongu Tamil (Coimbatore / Tiruppur)",
+      "meaning": "Respectful calling / Come over (with signature melodic Kongu lilt)",
+      "example_native": "ஏங்க, என்ன பண்றீங்க? சாப்டீங்களா?",
+      "example_romanized": "Eenga, enna pandreenga? Saapteengala?",
+      "example_meaning": "Hey there (polite), what are you doing? Had food?",
+      "synonyms": ["Ayya", "Saar"]
+    },
+    {
+      "slang": "என்ன பாஸ்",
+      "romanized": "Enna boss",
+      "region": "Chennai Urban",
+      "meaning": "What's up boss / How is it going",
+      "example_native": "என்ன பாஸ், என்ன விஷயம் சொல்லுங்க?",
+      "example_romanized": "Enna boss, enna vishayam sollunga?",
+      "example_meaning": "What's up boss, tell me what is the matter?",
+      "synonyms": ["Enna thalaiva", "Enna machan"]
+    }
+  ]
+}
